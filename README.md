@@ -1,10 +1,10 @@
 # Dual-display-fix
 
+**繁體中文** | [English](README.en.md)
+
 筆電同時接 **USB-C Hub 的 HDMI** 和 **筆電自己的 HDMI** 時，螢幕一直閃、兩台外接螢幕都沒畫面？這個 Windows 小工具會偵測到這種狀況，改用正確的順序把三個畫面依序打開。
 
 不需要管理員權限，不安裝驅動程式，也不修改登錄檔。
-
-> **English:** A small Windows tool that breaks the endless flicker loop when a USB-C hub and the laptop's own HDMI port each drive a monitor. It turns the hub display on first, waits until it is stable, then adds the native HDMI display. No admin rights needed. **The three output IDs are hard-coded for the author's laptop, so you must change them and rebuild.** See [Quick start in English](#quick-start-in-english).
 
 ![執行畫面](docs/images/window.png)
 
@@ -220,24 +220,6 @@ step 2: rc=0 rotation=1 position=-1920,0
 3. 需要的話，到 Windows 顯示設定重新排列。
 
 移除工具時，結束程式後刪除整個資料夾即可。
-
-## Quick start in English
-
-1. Download the source (**Code → Download ZIP**).
-2. With both external monitors connected, list your output IDs in PowerShell. If the flicker makes that impossible, connect one monitor at a time:
-   ```powershell
-   Get-PnpDevice -Class Monitor -PresentOnly |
-     Select-Object FriendlyName, @{ n = 'OutputId'; e = { $_.InstanceId -replace '.*UID', '' } }
-   ```
-3. Put them in `src/Engine.cs`: `PANEL` is the built-in display, `HUB` is the output that keeps dropping out (enabled first), `NATIVE` is the stable one (enabled last).
-4. Build with the compiler that ships with Windows:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\src\build.ps1
-   ```
-5. Run `.\DualDisplayFix.exe --check | Out-String`. It validates the setup without switching anything. You want `hub=True hdmi=True` and `rc=0` for both steps.
-6. Run `DualDisplayFix.exe`. The interface is in Traditional Chinese. The first recovery uses a default arrangement (hub display above the laptop, native display to the left). Rearrange the displays in Windows settings and the tool remembers it.
-
-Current limits: exactly three displays, all on the same GPU, laptop lid open, 60 Hz on newly enabled displays. Tested on one laptop only. The windowed version has not yet met a real fault. The earlier console version, which uses the same recovery logic, recovered twice in real use.
 
 ## 授權
 
