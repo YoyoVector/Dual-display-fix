@@ -24,7 +24,7 @@ foreach ($f in $frames) { $o.Write([byte[]]$f.Data) }
 
 $exe = Join-Path $OutDir 'DualDisplayFix.exe'
 $refs = 'WPF\PresentationFramework.dll', 'WPF\PresentationCore.dll', 'WPF\WindowsBase.dll', 'System.Xaml.dll', 'System.dll', 'System.Windows.Forms.dll', 'System.Drawing.dll' | ForEach-Object { "/reference:$fw\$_" }
-& "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /unsafe+ /codepage:65001 "/out:$exe" "/win32icon:$src\app.ico" "/win32manifest:$src\app.manifest" "/resource:$src\MainWindow.xaml,MainWindow.xaml" "/resource:$src\app.ico,app.ico" $refs "$src\Engine.cs" "$src\Live.cs" "$src\Themes.cs" "$src\Surface.cs" "$src\Stage.cs" "$src\App.cs"
+& "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /unsafe+ /codepage:65001 "/out:$exe" "/win32icon:$src\app.ico" "/win32manifest:$src\app.manifest" "/resource:$src\MainWindow.xaml,MainWindow.xaml" "/resource:$src\app.ico,app.ico" $refs "$src\Lang.cs" "$src\Engine.cs" "$src\Live.cs" "$src\Themes.cs" "$src\Surface.cs" "$src\Stage.cs" "$src\App.cs"
 if ($LASTEXITCODE -ne 0) { throw "compile failed ($LASTEXITCODE)" }
 Copy-Item "$src\app.config" "$exe.config" -Force
 Get-Item $exe | ForEach-Object { "built $($_.Name), $([math]::Round($_.Length / 1KB)) KB" }

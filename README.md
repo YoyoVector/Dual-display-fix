@@ -4,7 +4,7 @@
 
 筆電同時接 **USB-C Hub 的 HDMI** 和 **筆電自己的 HDMI** 時，螢幕一直閃、兩台外接螢幕都沒畫面？這個 Windows 小工具會偵測到這種狀況，改用正確的順序把三個畫面依序打開。
 
-不需要管理員權限，不安裝驅動程式，也不修改登錄檔。
+不需要管理員權限，不安裝驅動程式，也不修改登錄檔。介面有繁體中文和英文。
 
 ![執行畫面](docs/images/window.png)
 
@@ -127,7 +127,9 @@ step 2: rc=0 rotation=1 position=-1920,0
 | 暫停監看 | 想只用筆電螢幕時使用，否則工具會把外接螢幕打開 |
 | 結束程式 | 完全停止 |
 | 調色盤圖示，或按 `T` | 切換主題：霓虹、示波器、極光、深色、淺色、跟隨系統 |
+| 調色盤圖示，或按 `L` | 切換中文與英文 |
 
+- 第一次開啟時，語言依 Windows 的顯示語言決定：中文系統用中文，其他都用英文。切換後會記住你的選擇。
 - 要調整螢幕位置或旋轉方向，等三個畫面都穩定後，到 Windows 顯示設定修改。工具會自動記住。
 - 工具不會隨開機啟動。需要的話，請自行把捷徑放進「啟動」資料夾。
 
@@ -141,7 +143,7 @@ step 2: rc=0 rotation=1 position=-1920,0
 |---|---|
 | `--check` | 只檢查設定是否可行，不切換畫面 |
 | `--observe` | 開啟視窗但只顯示狀態，不切換畫面，也不寫入檔案 |
-| `--preview <狀態> <主題> <檔名.png>` | 用範例資料產生介面圖片。狀態：`ok` `step1` `step2` `fail` `one` `paused` `menu`；主題：`neon` `scope` `aurora` `dark` `light` |
+| `--preview <狀態> <主題> <檔名.png> [語言]` | 用範例資料產生介面圖片。狀態：`ok` `step1` `step2` `fail` `one` `paused` `menu`；主題：`neon` `scope` `aurora` `dark` `light`；語言：`zh` `en` |
 
 ## 運作原理
 
@@ -178,7 +180,7 @@ step 2: rc=0 rotation=1 position=-1920,0
 | Hub 需要更久才會穩定 | `SettleSeconds`（步驟 1，預設 4 秒）、`ConfirmSeconds`（步驟 2，預設 6 秒） |
 | 重試太少或太久 | `Recover()` 裡的 45 秒與 15 次上限，`Loop()` 裡的 3 次重試 |
 | 介面上的名稱，例如「Hub」「筆電 HDMI」 | 在 `Engine.cs` 和 `App.cs` 搜尋這些文字 |
-| 改成其他語言 | 文字在 `Engine.cs`、`App.cs`、`Themes.cs`、`MainWindow.xaml` |
+| 加入第三種語言 | 視窗的固定文字在 `Lang.cs`，其他文字在 `Lang.T(中文, 英文)`、`Say(中文, 英文)` 等成對出現的地方 |
 | 三台以上的外接螢幕 | 要改的地方較多：`AllOn()`、`Snapshot()`、`Record()`、`Loop()`，以及 `App.cs`、`Live.cs` 中固定為三個畫面的部分 |
 | 闔上筆電只用外接螢幕 | 目前不支援，`Build()` 需要內建螢幕開著 |
 | 螢幕接在另一張顯示卡，例如 DisplayLink 擴充座 | 目前不支援，`Build()` 只處理和內建螢幕同一張顯示卡的輸出 |
@@ -189,20 +191,21 @@ step 2: rc=0 rotation=1 position=-1920,0
 |---|---|
 | `src/Engine.cs` | 核心邏輯：監看、判斷與恢復。**只想要功能的話，看這個就夠** |
 | `src/App.cs`、`src/MainWindow.xaml` | 視窗、右下角圖示與程式進入點 |
+| `src/Lang.cs` | 中文與英文的切換 |
 | `src/Live.cs` | 實測更新率與波形 |
 | `src/Themes.cs`、`src/Stage.cs`、`src/Surface.cs` | 主題與螢幕排列圖的動畫 |
 | `src/build.ps1` | 產生執行檔 |
 | `docs/usb-c-hub-fault-diagnosis.md` | Hub 的完整診斷紀錄 |
 | `docs/usb-c-hub-records/` | 測試時的原始紀錄與測試程式 |
 
-`Engine.cs` 不依賴介面，只在 `Look()` 用到 `Live.cs` 的 `Meter.Enabled` 來決定更新頻率。要拿去做命令列版或接到自己的程式，把那一處改掉即可。
+`Engine.cs` 不依賴視窗，只用到 `Lang.cs` 的文字，以及 `Look()` 裡用來決定更新頻率的 `Meter.Enabled`（在 `Live.cs`）。要拿去做命令列版或接到自己的程式，把這兩處換掉即可。
 
 程式執行後會在旁邊產生這些檔案，都可以刪除：
 
 | 檔案 | 內容 |
 |---|---|
 | `layout.txt` | 記住的螢幕排列。**換了編號後請刪掉它** |
-| `settings.txt` | 選擇的主題 |
+| `settings.txt` | 選擇的主題與語言 |
 | `dual-display-fix.log` | 執行紀錄 |
 
 ## 已知限制

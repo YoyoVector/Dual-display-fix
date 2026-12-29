@@ -1,5 +1,5 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="雙螢幕自動恢復" Width="940" Height="650" MinWidth="860" MinHeight="610" WindowStartupLocation="CenterScreen"
+        Title="{DynamicResource TxTitle}" Width="940" Height="650" MinWidth="860" MinHeight="610" WindowStartupLocation="CenterScreen"
         Background="{DynamicResource Bg}" Foreground="{DynamicResource Ink}" FontFamily="Segoe UI, Microsoft JhengHei UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
   <WindowChrome.WindowChrome>
     <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -49,18 +49,18 @@
     <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/><RowDefinition Height="186"/></Grid.RowDefinitions>
     <DockPanel LastChildFill="True">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-        <Button x:Name="ThemeButton" Style="{StaticResource Caption}" Content="&#xE790;" FontSize="14" ToolTip="切換主題（T）" AutomationProperties.Name="切換主題"/>
+        <Button x:Name="ThemeButton" Style="{StaticResource Caption}" Content="&#xE790;" FontSize="14" ToolTip="{DynamicResource TxLook}" AutomationProperties.Name="{DynamicResource TxLook}"/>
         <Popup x:Name="ThemePopup" PlacementTarget="{Binding ElementName=ThemeButton}" Placement="Bottom" HorizontalOffset="-96" VerticalOffset="4" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
           <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="8" Padding="6" Margin="0,0,0,8" Width="176" TextElement.Foreground="{DynamicResource Ink}" TextElement.FontFamily="Segoe UI, Microsoft JhengHei UI" TextElement.FontSize="14"><StackPanel x:Name="ThemeList"/></Border>
         </Popup>
-        <Button x:Name="MinButton" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="最小化" AutomationProperties.Name="最小化"/>
-        <Button x:Name="CloseButton" Style="{StaticResource Caption}" Content="&#xE8BB;" ToolTip="關閉視窗，繼續在右下角監看" AutomationProperties.Name="關閉視窗，繼續在右下角監看"/>
+        <Button x:Name="MinButton" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="{DynamicResource TxMin}" AutomationProperties.Name="{DynamicResource TxMin}"/>
+        <Button x:Name="CloseButton" Style="{StaticResource Caption}" Content="&#xE8BB;" ToolTip="{DynamicResource TxClose}" AutomationProperties.Name="{DynamicResource TxClose}"/>
       </StackPanel>
-      <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center"><Image x:Name="TitleIcon" Width="18" Height="18" Margin="0,0,10,0"/><TextBlock Text="雙螢幕自動恢復" FontSize="13" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center"><Image x:Name="TitleIcon" Width="18" Height="18" Margin="0,0,10,0"/><TextBlock Text="{DynamicResource TxTitle}" FontSize="13" VerticalAlignment="Center"/></StackPanel>
     </DockPanel>
     <Grid Grid.Row="1" Margin="20,4,24,14">
       <Grid.ColumnDefinitions><ColumnDefinition Width="1.18*"/><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-      <Border Background="{DynamicResource Stage}" CornerRadius="10"><Grid><Canvas x:Name="Map" ClipToBounds="True" AutomationProperties.Name="螢幕排列圖"/><Border x:Name="MapHost"/></Grid></Border>
+      <Border Background="{DynamicResource Stage}" CornerRadius="10"><Grid><Canvas x:Name="Map" ClipToBounds="True" AutomationProperties.Name="{DynamicResource TxMap}"/><Border x:Name="MapHost"/></Grid></Border>
       <Grid Grid.Column="2">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <StackPanel Margin="0,6,0,0">
@@ -71,21 +71,21 @@
           <TextBlock x:Name="Step1Text"/><ProgressBar x:Name="Step1Bar" Margin="0,6,0,12" Foreground="{DynamicResource Busy}"/>
           <TextBlock x:Name="Step2Text"/><ProgressBar x:Name="Step2Bar" Margin="0,6,0,0" Foreground="{DynamicResource Busy}"/>
         </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20,18,0,0"><Button x:Name="FixButton" Style="{StaticResource Primary}" Content="立即恢復"/><Button x:Name="PauseButton" Style="{StaticResource Secondary}" Content="暫停監看" Margin="10,0,0,0"/></StackPanel>
-        <DockPanel Grid.Row="3" Margin="20,24,0,8"><TextBlock x:Name="Counts" DockPanel.Dock="Right" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Bottom"/><TextBlock Text="最近動態" FontWeight="SemiBold"/></DockPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="20,18,0,0"><Button x:Name="FixButton" Style="{StaticResource Primary}" Content="{DynamicResource TxFix}"/><Button x:Name="PauseButton" Style="{StaticResource Secondary}" Margin="10,0,0,0"/></StackPanel>
+        <DockPanel Grid.Row="3" Margin="20,24,0,8"><TextBlock x:Name="Counts" DockPanel.Dock="Right" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Bottom"/><TextBlock Text="{DynamicResource TxRecent}" FontWeight="SemiBold"/></DockPanel>
         <ScrollViewer Grid.Row="4" Margin="20,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False"><StackPanel x:Name="Events"/></ScrollViewer>
-        <DockPanel Grid.Row="5" Margin="20,10,0,0"><Button x:Name="ExitButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="結束程式" Margin="0,0,-6,0"/><TextBlock Text="關閉視窗後，會在右下角繼續監看。" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+        <DockPanel Grid.Row="5" Margin="20,10,0,0"><Button x:Name="ExitButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="{DynamicResource TxExit}" Margin="0,0,-6,0"/><TextBlock Text="{DynamicResource TxTray}" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
       </Grid>
     </Grid>
     <Border Grid.Row="2" BorderBrush="{DynamicResource Track}" BorderThickness="0,1,0,0" Padding="20,12,24,16">
       <Grid x:Name="LiveGrid">
         <Grid.RowDefinitions><RowDefinition Height="26"/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
         <Grid.ColumnDefinitions><ColumnDefinition Width="112"/><ColumnDefinition/><ColumnDefinition Width="92"/><ColumnDefinition Width="96"/><ColumnDefinition Width="148"/></Grid.ColumnDefinitions>
-        <TextBlock Text="即時訊號" FontWeight="SemiBold"/>
-        <TextBlock x:Name="Stats" Grid.Column="1" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" ToolTip="畫面為最近 60 秒，每格 10 秒。線的高低是連線狀態；使用中的抖動是畫面到達時間的實測偏差（上下限 1 毫秒，包含程式本身的量測誤差）。"/>
-        <TextBlock Grid.Column="2" Text="實測更新率" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
-        <TextBlock Grid.Column="3" Text="累計畫面" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
-        <TextBlock Grid.Column="4" Text="輸出訊號" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
+        <TextBlock Text="{DynamicResource TxLive}" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Stats" Grid.Column="1" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" ToolTip="{DynamicResource TxWave}"/>
+        <TextBlock Grid.Column="2" Text="{DynamicResource TxRate}" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
+        <TextBlock Grid.Column="3" Text="{DynamicResource TxFrames}" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
+        <TextBlock Grid.Column="4" Text="{DynamicResource TxSignal}" FontSize="12" Foreground="{DynamicResource Muted}" TextAlignment="Right" Margin="0,2,0,0"/>
         <Border x:Name="TimelineHost" Grid.Row="1" Grid.RowSpan="3" Grid.Column="1" Background="{DynamicResource Well}" CornerRadius="6"/>
       </Grid>
     </Border>

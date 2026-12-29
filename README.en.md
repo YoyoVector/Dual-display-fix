@@ -4,11 +4,11 @@
 
 Does your laptop screen keep flickering, with no picture on either external monitor, when you use **a USB-C hub's HDMI port** and **the laptop's own HDMI port** at the same time? This small Windows tool detects that situation and turns the three displays on one by one, in an order that works.
 
-It needs no admin rights, installs no drivers and does not modify the registry.
+It needs no admin rights, installs no drivers and does not modify the registry. The interface is available in English and Traditional Chinese.
 
-![The main window](docs/images/window.png)
+![The main window](docs/images/window-en.png)
 
-*Captured on the real setup in `--observe` mode, which never switches displays. All figures are live measurements. The interface is in Traditional Chinese; see the [button translations](#using-it).*
+*Captured on the real setup in `--observe` mode, which never switches displays. All figures are live measurements.*
 
 ## Is this your problem?
 
@@ -81,7 +81,7 @@ Open PowerShell in the project folder:
 powershell -ExecutionPolicy Bypass -File .\src\build.ps1
 ```
 
-It prints `built DualDisplayFix.exe` when it succeeds, and the file appears in the project folder. If the tool is running, exit it first (「結束程式」), otherwise the exe cannot be overwritten.
+It prints `built DualDisplayFix.exe` when it succeeds, and the file appears in the project folder. If the tool is running, press **Exit** first, otherwise the exe cannot be overwritten.
 
 `-ExecutionPolicy Bypass` applies to this one run only. If your company's policy blocks scripts, ask your IT department instead of working around it.
 
@@ -109,7 +109,7 @@ step 2: rc=0 rotation=1 position=-1920,0
 
 `rotation` and `position` describe the display that is turned on last. Your values may differ from these.
 
-If everything looks right, start `DualDisplayFix.exe` and press 「立即恢復」 (Recover now) to try it.
+If everything looks right, start `DualDisplayFix.exe` and press **Recover now** to try it.
 
 The first time it recovers your displays, the tool does not know how they are arranged. It uses a default: the hub monitor above the laptop, the native HDMI monitor to its left, both in landscape. Rearrange them in Windows display settings; the tool remembers the arrangement and uses it from then on.
 
@@ -117,23 +117,25 @@ The first time it recovers your displays, the tool does not know how they are ar
 
 1. Start `DualDisplayFix.exe`.
 2. Plug, unplug or power-cycle the external monitors as you like. After the second one is connected, wait about 10–20 seconds.
-3. You are done when the window says 「三個畫面都正常」 (All three displays are working).
+3. You are done when the window says "All displays are working".
 
 | Action | Effect |
 |---|---|
 | Close the window (X) | Only hides the window; the tool keeps watching from the notification area |
 | Start the exe again | Brings the window back, and recovers at once if a display is off |
-| 「立即恢復」 Recover now | Runs the recovery once by hand |
-| 「暫停監看」 Pause | Use this when you want only the laptop screen; otherwise the tool turns the external displays back on |
-| 「結束程式」 Exit | Stops the tool completely |
+| Recover now | Runs the recovery once by hand |
+| Pause watching | Use this when you want only the laptop screen; otherwise the tool turns the external displays back on |
+| Exit | Stops the tool completely |
 | Palette icon, or `T` | Switches the theme: neon, oscilloscope, aurora, dark, light, follow system |
+| Palette icon, or `L` | Switches between English and Chinese |
 
+- On first start, the language follows the Windows display language: Chinese on a Chinese system, English on all others. The tool remembers your choice after you switch.
 - To change the position or rotation of a display, wait until all three are stable and use Windows display settings. The tool remembers the change.
 - The tool does not start with Windows. If you want that, put a shortcut in your Startup folder.
 
-![During recovery](docs/images/recovering.png)
+![During recovery](docs/images/recovering-en.png)
 
-*What a recovery looks like. Generated with `--preview` from sample data. The two steps shown are "1 Turn on the hub monitor" and "2 Add the native HDMI monitor".*
+*What a recovery looks like. Generated with `--preview` from sample data.*
 
 ### Command-line options
 
@@ -141,7 +143,7 @@ The first time it recovers your displays, the tool does not know how they are ar
 |---|---|
 | `--check` | Only checks whether the configuration would work; switches nothing |
 | `--observe` | Opens the window in display-only mode; switches nothing and writes no files |
-| `--preview <state> <theme> <file.png>` | Renders the interface to an image from sample data. States: `ok` `step1` `step2` `fail` `one` `paused` `menu`. Themes: `neon` `scope` `aurora` `dark` `light` |
+| `--preview <state> <theme> <file.png> [language]` | Renders the interface to an image from sample data. States: `ok` `step1` `step2` `fail` `one` `paused` `menu`. Themes: `neon` `scope` `aurora` `dark` `light`. Languages: `zh` `en` |
 
 ## How it works
 
@@ -178,8 +180,8 @@ Everything here is in [`src/Engine.cs`](src/Engine.cs) unless noted otherwise:
 | External monitors that should not run at 60 Hz | `Put(c.Path, 48, 60); Put(c.Path, 52, 1);` in `Build()`: the numerator and denominator of the refresh rate |
 | A hub that takes longer to settle | `SettleSeconds` (step 1, default 4) and `ConfirmSeconds` (step 2, default 6) |
 | Too few retries, or retrying for too long | The limits of 45 seconds and 15 attempts in `Recover()`, and the 3 retries in `Loop()` |
-| Names in the interface, such as 「Hub」 and 「筆電 HDMI」 (laptop HDMI) | Search for them in `Engine.cs` and `App.cs` |
-| Translating the interface | The text is in `Engine.cs`, `App.cs`, `Themes.cs` and `MainWindow.xaml` |
+| Names in the interface, such as "Hub" and "Laptop HDMI" | Search for them in `Engine.cs` and `App.cs` |
+| Adding a third language | The fixed window text is in `Lang.cs`. The rest appears in pairs, as in `Lang.T(chinese, english)` and `Say(chinese, english)` |
 | Three or more external monitors | A larger change: `AllOn()`, `Snapshot()`, `Record()`, `Loop()`, and the parts of `App.cs` and `Live.cs` that assume three displays |
 | Laptop lid closed, external monitors only | Not supported; `Build()` needs the built-in display to be on |
 | Monitors on another GPU, such as a DisplayLink dock | Not supported; `Build()` only handles outputs on the same GPU as the built-in display |
@@ -190,20 +192,21 @@ Everything here is in [`src/Engine.cs`](src/Engine.cs) unless noted otherwise:
 |---|---|
 | `src/Engine.cs` | The core: watching, deciding and recovering. **If you only want the function, this is the file to read** |
 | `src/App.cs`, `src/MainWindow.xaml` | Window, notification area icon and entry point |
+| `src/Lang.cs` | Switching between Chinese and English |
 | `src/Live.cs` | Measured refresh rates and the waveform |
 | `src/Themes.cs`, `src/Stage.cs`, `src/Surface.cs` | Themes and the animated screen map |
 | `src/build.ps1` | Builds the exe |
 | `docs/usb-c-hub-fault-diagnosis.md` | The full hub diagnosis (Traditional Chinese) |
 | `docs/usb-c-hub-records/` | Raw logs and test programs |
 
-`Engine.cs` does not depend on the interface, apart from one use of `Meter.Enabled` (from `Live.cs`) in `Look()`, which sets how often it refreshes. Change that one place to turn it into a console tool or use it in your own program.
+`Engine.cs` does not depend on the window. It only uses the texts from `Lang.cs`, and `Meter.Enabled` (from `Live.cs`) in `Look()`, which sets how often it refreshes. Replace those two to turn it into a console tool or use it in your own program.
 
 The tool creates these files next to the exe. All of them can be deleted:
 
 | File | Contents |
 |---|---|
 | `layout.txt` | The remembered display arrangement. **Delete it after you change the IDs** |
-| `settings.txt` | The selected theme |
+| `settings.txt` | The selected theme and language |
 | `dual-display-fix.log` | Activity log |
 
 ## Known limits
@@ -211,12 +214,12 @@ The tool creates these files next to the exe. All of them can be deleted:
 - Tested on one computer only: Dell Latitude 3420, Intel Iris Xe, Windows 11.
 - An earlier console version recovered the displays twice in real plugging and unplugging, and a test script recovered them once from the flicker loop. The windowed version uses the same recovery logic, but so far it has only been run by hand while the displays were working. **It has not met a real fault yet.**
 - Waking from sleep, the lock screen and closing the lid have not been tested.
-- If you switch to "PC screen only" with Win+P while the tool is running, it may turn the external displays back on. Press 「暫停監看」 (Pause) first.
+- If you switch to "PC screen only" with Win+P while the tool is running, it may turn the external displays back on. Press **Pause watching** first.
 - It cannot fix other hub faults, such as USB ports that do not respond.
 
 ## If the displays end up wrong
 
-1. Press 「結束程式」 (Exit).
+1. Press **Exit**.
 2. Unplug either external monitor, or press Win+P and choose "PC screen only".
 3. If needed, rearrange the displays in Windows display settings.
 

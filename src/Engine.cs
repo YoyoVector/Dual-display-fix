@@ -15,14 +15,17 @@ namespace DualDisplay
 
     public class Screen
     {
-        public uint Id; public string Name, Port; public int X, Y, W, H, Rot; public bool Connected, Active;
+        public uint Id; public string Model; public int X, Y, W, H, Rot; public bool Connected, Active;
+        // Model 是螢幕回報的型號，沒有時使用通稱。名稱在讀取時才決定，所以可以隨時切換語言
+        public string Name { get { return Model ?? (Id == Engine.PANEL ? Lang.T("筆電螢幕", "Laptop screen") : Lang.T("外接螢幕", "External display")); } }
+        public string Port { get { return Id == Engine.PANEL ? Lang.T("內建", "Built-in") : Id == Engine.HUB ? "Hub" : Lang.T("筆電 HDMI", "Laptop HDMI"); } }
         public long Adapter; public uint SourceId; public int SigW, SigH; public double Hz, PixelMHz; // 目前輸出的訊號
         public int DeskW { get { return Rot == 2 || Rot == 4 ? H : W; } }
         public int DeskH { get { return Rot == 2 || Rot == 4 ? W : H; } }
     }
 
     // Kind: 0 = 一般, 1 = 正常／完成, 2 = 處理中, 3 = 需要注意
-    public class Entry { public DateTime Time; public string Text; public int Kind; }
+    public class Entry { public DateTime Time; public string Zh, En; public int Kind; public string Text { get { return Lang.T(Zh, En); } } }
 
     // 狀態變化，順序為筆電、Hub、筆電 HDMI。0 = 未連接, 1 = 已連接未啟用, 2 = 使用中
     public class Change { public long Tick; public byte[] State; public bool Busy; }
@@ -33,6 +36,7 @@ namespace DualDisplay
         public const uint PANEL = 8388688, HUB = 8259, NATIVE = 4145;
         const uint NONE = 0xFFFFFFFF, VALIDATE = 0x20 | 0x40 | 0x400, APPLY = 0x20 | 0x80 | 0x400;
         const double SettleSeconds = 4, ConfirmSeconds = 6;
+        public const string FailedZh = "連續 3 次沒有成功，先保留筆電和 Hub 的畫面。若仍閃爍，請拔掉筆電側邊的 HDMI 線。", FailedEn = "Failed 3 times in a row, so only the laptop and hub displays stay on. If they still flicker, unplug the laptop's HDMI cable.";
 
         [DllImport("user32.dll")] static extern int GetDisplayConfigBufferSizes(uint f, out uint np, out uint nm);
         [DllImport("user32.dll")] static extern int QueryDisplayConfig(uint f, ref uint np, byte[] p, ref uint nm, byte[] m, IntPtr t);
@@ -92,7 +96,7 @@ namespace DualDisplay
         public static void RecoverNow() { force = true; }
         public static void SetPaused(bool on)
         {
-            if (paused == on) return; if (on) { if (phase != Phase.Watching) cancel = true; paused = true; Say("已暫停監看。", 0); } else { paused = false; resumed = true; Say("繼續監看。", 0); }
+            if (paused == on) return; if (on) { if (phase != Phase.Watching) cancel = true; paused = true; Say("已暫停監看。", "Watching paused.", 0); } else { paused = false; resumed = true; Say("繼續監看。", "Watching resumed.", 0); }
         }
 
         // ---------- 紀錄 ----------
@@ -101,10 +105,10 @@ namespace DualDisplay
             if (observe) return;
             lock (gate) { try { if (File.Exists(logPath) && new FileInfo(logPath).Length > 500000) File.Delete(logPath); File.AppendAllText(logPath, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + "  " + s + "\r\n", Encoding.UTF8); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
         }
-        static void Say(string s, int kind)
+        static void Say(string zh, string en, int kind)
         {
-            Entry e = new Entry(); e.Time = DateTime.Now; e.Text = s; e.Kind = kind;
-            lock (entries) { entries.Insert(0, e); if (entries.Count > 80) entries.RemoveAt(80); } version++; Log(s);
+            Entry e = new Entry(); e.Time = DateTime.Now; e.Zh = zh; e.En = en; e.Kind = kind;
+            lock (entries) { entries.Insert(0, e); if (entries.Count > 80) entries.RemoveAt(80); } version++; Log(e.Text);
         }
         static double Since(long tick) { return (DateTime.Now.Ticks - tick) / 1e7; }
 
@@ -157,7 +161,7 @@ namespace DualDisplay
 
         static string NameOf(uint id, long adapter)
         {
-            if (id == PANEL) return "筆電螢幕"; string s; lock (names) if (names.TryGetValue(id, out s)) return s;
+            if (id == PANEL) return null; string s; lock (names) if (names.TryGetValue(id, out s)) return s;
             byte[] q = new byte[420]; Put(q, 0, 2); Put(q, 4, 420); BitConverter.GetBytes(adapter).CopyTo(q, 8); Put(q, 16, id);
             if (DisplayConfigGetDeviceInfo(q) != 0) return null; s = Encoding.Unicode.GetString(q, 36, 128); int z = s.IndexOf('\0'); if (z >= 0) s = s.Substring(0, z); s = s.Trim(); if (s.Length == 0) return null; if (q[28] == 0x06 && q[29] == 0xB3 && s.IndexOf("ASUS", StringComparison.OrdinalIgnoreCase) < 0) s = "ASUS " + s; // EDID 廠商代碼 AUS
             lock (names) names[id] = s; return s;
@@ -209,7 +213,7 @@ namespace DualDisplay
                 foreach (P x in on) { int[] v = Place(x), o; bool same = layout.TryGetValue(x.Id, out o); for (int i = 0; same && i < 5; i++) same = o[i] == v[i]; if (!same) { layout[x.Id] = v; changed = true; } }
                 foreach (KeyValuePair<uint, int[]> k in layout) l.Add(k.Key + "," + String.Join(",", Array.ConvertAll<int, string>(k.Value, delegate(int n) { return n.ToString(); })));
             }
-            if (!changed) return; try { File.WriteAllLines(layoutPath, l.ToArray()); Say("已記住目前的螢幕排列。", 0); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            if (!changed) return; try { File.WriteAllLines(layoutPath, l.ToArray()); Say("已記住目前的螢幕排列。", "Display arrangement saved.", 0); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
 
         // ---------- 背景執行緒 ----------
@@ -220,7 +224,7 @@ namespace DualDisplay
             string s = new string(b); h = s.IndexOf("&UID" + HUB + "\0", StringComparison.OrdinalIgnoreCase) >= 0; n = s.IndexOf("&UID" + NATIVE + "\0", StringComparison.OrdinalIgnoreCase) >= 0; return true;
         }
 
-        static void Note(string text) { if (phase == Phase.Watching) Say(text, 0); else Log("  " + text); }
+        static void Note(string zh, string en) { if (phase == Phase.Watching) Say(zh, en, 0); else Log("  " + Lang.T(zh, en)); }
 
         static void Watch()
         {
@@ -233,12 +237,12 @@ namespace DualDisplay
                     if (h != hubHere)
                     {
                         if (!h) { Interlocked.Exchange(ref hubLostTick, DateTime.Now.Ticks); hubLost++; } hubHere = h; if (h) { Interlocked.Exchange(ref arrivalTick, DateTime.Now.Ticks); arrivals++; }
-                        Note(h ? "Hub 的螢幕已連接。" : "Hub 的螢幕中斷。");
+                        if (h) Note("Hub 的螢幕已連接。", "Hub display connected."); else Note("Hub 的螢幕中斷。", "Hub display lost.");
                     }
                     if (n != nativeHere)
                     {
                         nativeHere = n; if (n) { Interlocked.Exchange(ref arrivalTick, DateTime.Now.Ticks); arrivals++; } else lock (names) names.Remove(NATIVE);
-                        Note(n ? "筆電 HDMI 的螢幕已連接。" : "筆電 HDMI 的螢幕已移除。");
+                        if (n) Note("筆電 HDMI 的螢幕已連接。", "Laptop HDMI display connected."); else Note("筆電 HDMI 的螢幕已移除。", "Laptop HDMI display removed.");
                     }
                 }
                 Record(); Thread.Sleep(50);
@@ -253,7 +257,7 @@ namespace DualDisplay
                 P x = Find(on, ids[i]); Screen s = new Screen(); s.Id = ids[i]; s.Active = x != null; s.Connected = ids[i] == PANEL ? x != null : ids[i] == HUB ? hubHere : nativeHere;
                 int[] v = x != null && x.Src != null ? Place(x) : Spot(ids[i], ad); s.X = v[0]; s.Y = v[1]; s.W = v[2]; s.H = v[3]; s.Rot = v[4]; s.Adapter = ad;
                 if (x != null) { s.SourceId = x.SrcId; if (x.Tgt != null) { uint den = BitConverter.ToUInt32(x.Tgt, 36); s.PixelMHz = BitConverter.ToUInt64(x.Tgt, 16) / 1e6; s.Hz = den == 0 ? 0 : (double)BitConverter.ToUInt32(x.Tgt, 32) / den; s.SigW = BitConverter.ToInt32(x.Tgt, 40); s.SigH = BitConverter.ToInt32(x.Tgt, 44); } }
-                s.Port = ids[i] == PANEL ? "內建" : ids[i] == HUB ? "Hub" : "筆電 HDMI"; s.Name = s.Connected ? NameOf(ids[i], ad) : null; if (s.Name == null) s.Name = ids[i] == PANEL ? "筆電螢幕" : "外接螢幕"; r[i] = s;
+                s.Model = s.Connected ? NameOf(ids[i], ad) : null; r[i] = s;
             }
             if (!AllOn(on)) Interlocked.Exchange(ref allSince, 0); else Interlocked.CompareExchange(ref allSince, DateTime.Now.Ticks, 0);
             screens = r;
@@ -290,13 +294,13 @@ namespace DualDisplay
 
         static void Loop()
         {
-            int handled = arrivals, fails = 0; DateTime wait = DateTime.MinValue, nextLearn = DateTime.MinValue; Say("開始監看。", 0); bool need = BothConnected && !AllOn(Query(2));
+            int handled = arrivals, fails = 0; DateTime wait = DateTime.MinValue, nextLearn = DateTime.MinValue; Say("開始監看。", "Watching started.", 0); bool need = BothConnected && !AllOn(Query(2));
             while (true)
             {
                 try
                 {
                     Thread.Sleep(60);
-                    if (force) { force = false; if (BothConnected) { need = true; fails = 0; wait = DateTime.MinValue; } else Say("兩台外接螢幕都接上後才能恢復。", 3); }
+                    if (force) { force = false; if (BothConnected) { need = true; fails = 0; wait = DateTime.MinValue; } else Say("兩台外接螢幕都接上後才能恢復。", "Connect both external displays first.", 3); }
                     if (resumed) { resumed = false; handled = arrivals; need = BothConnected && !AllOn(Query(2)); }
                     if (paused && !need) { handled = arrivals; continue; }
                     if (!nativeHere) { need = false; if (phase == Phase.Retrying) phase = Phase.Watching; } if (!hubHere || !nativeHere) continue;
@@ -304,22 +308,22 @@ namespace DualDisplay
                     if (!need && arrivals != handled && quiet > 0.7)
                     {
                         handled = arrivals; List<P> q = Query(2); if (Find(q, PANEL) == null) continue;
-                        if (AllOn(q)) { windowsFixes++; Say("Windows 已自行啟用三個畫面，不需處理。", 1); } else need = true;
+                        if (AllOn(q)) { windowsFixes++; Say("Windows 已自行啟用三個畫面，不需處理。", "Windows turned on all three displays by itself.", 1); } else need = true;
                     }
                     if (need && DateTime.Now >= wait)
                     {
                         if (Find(Query(2), PANEL) == null) { wait = DateTime.Now.AddSeconds(2); continue; }
-                        Say("開始依序啟用畫面。", 2); if (fails == 0) Interlocked.Exchange(ref recoverStart, DateTime.Now.Ticks); Interlocked.Exchange(ref recoverOn, 0); int r = Recover(); double took = RecoverSeconds; handled = arrivals; need = false; SetProgress(0);
-                        if (r == 0) { fails = 0; toolFixes++; Interlocked.Exchange(ref lastRecover, took); Say("三個畫面都已恢復，" + took.ToString("F1") + " 秒全亮。", 1); }
-                        else if (r == 2) Say("有一台螢幕被拔除，已停止處理。", 0);
-                        else if (r == 3) Say("已停止這次恢復。", 0);
-                        else if (++fails < 3) { need = true; wait = DateTime.Now.AddSeconds(2); phase = Phase.Retrying; Say("這次沒有成功，準備重試。", 3); continue; }
-                        else { fails = 0; wait = DateTime.Now.AddSeconds(30); List<P> two = Build(0, PANEL, HUB); if (two != null) Send(two, APPLY); handled = arrivals; Say("連續 3 次沒有成功，先保留筆電和 Hub 的畫面。若仍閃爍，請拔掉筆電側邊的 HDMI 線。", 3); }
+                        Say("開始依序啟用畫面。", "Turning on the displays one by one.", 2); if (fails == 0) Interlocked.Exchange(ref recoverStart, DateTime.Now.Ticks); Interlocked.Exchange(ref recoverOn, 0); int r = Recover(); double took = RecoverSeconds; handled = arrivals; need = false; SetProgress(0);
+                        if (r == 0) { fails = 0; toolFixes++; Interlocked.Exchange(ref lastRecover, took); Say("三個畫面都已恢復，" + took.ToString("F1") + " 秒全亮。", "All three displays recovered in " + took.ToString("F1") + " s.", 1); }
+                        else if (r == 2) Say("有一台螢幕被拔除，已停止處理。", "A display was unplugged, so recovery stopped.", 0);
+                        else if (r == 3) Say("已停止這次恢復。", "Recovery stopped.", 0);
+                        else if (++fails < 3) { need = true; wait = DateTime.Now.AddSeconds(2); phase = Phase.Retrying; Say("這次沒有成功，準備重試。", "That did not work. Trying again.", 3); continue; }
+                        else { fails = 0; wait = DateTime.Now.AddSeconds(30); List<P> two = Build(0, PANEL, HUB); if (two != null) Send(two, APPLY); handled = arrivals; Say(FailedZh, FailedEn, 3); }
                         phase = Phase.Watching; Interlocked.Exchange(ref recoverStart, 0);
                     }
                     if (!need && quiet > 10 && DateTime.Now > nextLearn) { nextLearn = DateTime.Now.AddSeconds(5); List<P> q = Query(2); if (AllOn(q)) LearnLayout(q); }
                 }
-                catch (Exception e) { phase = Phase.Watching; need = false; Log("engine error: " + e); Say("發生錯誤，已繼續監看：" + e.Message, 3); Thread.Sleep(1000); }
+                catch (Exception e) { phase = Phase.Watching; need = false; Log("engine error: " + e); Say("發生錯誤，已繼續監看：" + e.Message, "An error occurred; still watching: " + e.Message, 3); Thread.Sleep(1000); }
             }
         }
 
