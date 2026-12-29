@@ -1,0 +1,17 @@
+﻿13:05:32.667  START4 [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+13:06:08.923     native HDMI display present
+13:06:12.751     hub display LOST
+13:06:14.009     hub display present
+13:06:18.014     hub display LOST
+13:06:19.328     hub display present
+13:06:19.400  fault loop seen: hub losses=2 in 9.1 s, active=native+panel
+13:06:19.417  RECOVER 1 back to panel + hub
+13:06:22.645     apply #1 (was native+panel) rc=0
+13:06:26.825     undisturbed for 4 s: [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+13:06:27.375  RECOVER 2 add native, 8.0 s after recovery began
+13:06:27.563  STEP three displays
+13:06:28.036     apply rc=0
+13:06:28.203     now [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz | native desktop 1920x1080 at (-1920,0) signal 1920x1080 148.50MHz]
+13:07:28.175     stable for 60 s
+13:07:28.175  RESULT SUCCESS
+13:07:28.191  END4

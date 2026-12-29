@@ -1,0 +1,117 @@
+﻿11:09:11.608  FAST START
+11:09:11.608  USB2 root p2:  => none
+11:09:11.608  USB3 root p2:  => CONNECTED 05E3:0626 addr=13 cfg=1
+11:09:11.608  active displays:  => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:09:11.608  + DISPLAY\AUS24CC\4&51ad884&0&UID4145
+11:09:11.608  + DISPLAY\SHP1542\4&51ad884&0&UID8388688
+11:11:36.006  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:11:36.008  - DISPLAY\AUS24CC\4&51ad884&0&UID4145
+11:11:43.055  active displays: [panel:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:11:43.110  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:12:25.468  USB3 root p2: CONNECTED 05E3:0626 addr=13 cfg=1 => CONNECTED 0000:0000 addr=0 cfg=0
+11:12:27.717  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:12:27.987  USB3 root p2: CONNECTED 0000:0000 addr=0 cfg=0 => none
+11:12:28.717  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:12:39.320  USB2 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:12:39.375  USB3 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:12:39.486  USB2 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => CONNECTED 05E3:0610 addr=10 cfg=0
+11:12:39.487  USB3 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => none
+11:12:39.602  USB3 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:12:39.632  USB2 root p2: CONNECTED 05E3:0610 addr=10 cfg=0 => CONNECTED 05E3:0610 addr=10 cfg=1
+11:12:39.753  USB2 root p2: CONNECTED 05E3:0610 addr=10 cfg=1 => CONNECTED 0000:0000 addr=0 cfg=0
+11:12:39.952  USB2 hub half interface available, open=True
+11:12:39.952     USB2 hub port 1:  => none
+11:12:39.952     USB2 hub port 2:  => none
+11:12:39.952     USB2 hub port 3:  => none
+11:12:39.952     USB2 hub port 4:  => none
+11:12:42.468  USB2 root p2: CONNECTED 0000:0000 addr=0 cfg=0 => none
+11:12:42.470  USB2 hub half interface gone
+11:12:44.059  active displays: [panel:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:12:44.094  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:12:44.634  USB3 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => none
+11:12:44.733  USB3 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:12:44.815  USB3 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => CONNECTED 05E3:0626 addr=16 cfg=1
+11:16:12.827  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:12.841  + DISPLAY\DELD0DA\4&51ad884&0&UID4145
+11:16:16.800  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:18.285  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:21.438  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:23.048  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:25.967  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:27.718  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:31.040  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:32.452  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:35.175  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:36.782  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:37.863  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:16:39.296  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:39.320  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:16:40.897  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:43.595  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:16:45.230  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:16:45.279  - DISPLAY\DELD0DA\4&51ad884&0&UID4145
+11:16:47.069  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:16:47.237  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:16:47.416  active displays: [panel:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:21:47.200  USB3 root p2: CONNECTED 05E3:0626 addr=16 cfg=1 => CONNECTED 0000:0000 addr=0 cfg=0
+11:21:49.326  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:21:49.873  USB3 root p2: CONNECTED 0000:0000 addr=0 cfg=0 => none
+11:21:49.880  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:30:48.362  USB3 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:30:48.459  USB2 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:30:48.475  USB3 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => none
+11:30:48.553  USB2 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => CONNECTED 05E3:0610 addr=12 cfg=0
+11:30:48.569  USB3 root p2: none => ENUMERATING 0000:0000 addr=0 cfg=0
+11:30:48.699  USB2 root p2: CONNECTED 05E3:0610 addr=12 cfg=0 => CONNECTED 05E3:0610 addr=12 cfg=1
+11:30:48.877  USB2 root p2: CONNECTED 05E3:0610 addr=12 cfg=1 => CONNECTED 0000:0000 addr=0 cfg=0
+11:30:49.034  USB2 hub half interface available, open=True
+11:30:49.034     USB2 hub port 1:  => none
+11:30:49.034     USB2 hub port 2:  => none
+11:30:49.034     USB2 hub port 3:  => none
+11:30:49.034     USB2 hub port 4:  => none
+11:30:51.529  USB2 root p2: CONNECTED 0000:0000 addr=0 cfg=0 => none
+11:30:51.561  USB2 hub half interface gone
+11:30:51.658  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:30:53.150  active displays: [panel:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:30:53.642  USB3 root p2: ENUMERATING 0000:0000 addr=0 cfg=0 => none
+11:30:53.722  USB3 root p2: none => CONNECTED 05E3:0626 addr=19 cfg=1
+11:52:09.697  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:09.770  + DISPLAY\DELD0DA\4&51ad884&0&UID4145
+11:52:13.126  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:14.778  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:17.581  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:19.082  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:21.529  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:22.869  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:22.985  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:24.390  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:27.711  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:29.151  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:31.483  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:32.772  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:32.817  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:34.405  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:37.235  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:38.785  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:42.220  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:43.639  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:43.675  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:45.243  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:45.279  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:46.833  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:51.863  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:53.367  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:52:54.841  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:56.296  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:52:56.300  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:52:57.827  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:53:00.219  active displays: [panel:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0]
+11:53:00.266  - DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:53:00.416  + DISPLAY\AUS24CC\4&51ad884&0&UID8259
+11:53:01.860  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0] => [panel:1920x1080@60.0]
+11:53:05.097  active displays: [panel:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:56:05.794  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [panel:1920x1080@60.0, USB-C:1280x720@60.0]
+11:56:14.085  active displays: [panel:1920x1080@60.0, USB-C:1280x720@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0, USB-C:1280x720@60.0]
+11:57:14.330  active displays: [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0, USB-C:1280x720@60.0] => [panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+11:58:38.474  active displays: [panel:1920x1080@60.0, USB-C:1920x1080@60.0] => [HDMI-native:1920x1080@60.0, panel:1920x1080@60.0, USB-C:1920x1080@60.0]
+12:09:11.646  FAST END loops=149676 avg ms=24.1

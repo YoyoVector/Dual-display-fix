@@ -1,0 +1,8 @@
+﻿11:58:38.231  START3 [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:58:38.264  validate rc=0
+11:58:38.277  STEP C panel + hub 1920x1080 + native
+11:58:38.512     apply rc=0
+11:58:38.513     now [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz | native desktop 1920x1080 at (-1920,0) signal 1920x1080 148.50MHz]
+11:59:38.544     stable for 60 s
+11:59:38.544  RESULT C SUCCESS
+11:59:38.578  END3

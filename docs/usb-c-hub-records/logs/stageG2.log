@@ -1,0 +1,15 @@
+﻿11:56:05.699  START2 [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:56:05.715  STEP A1 hub at 1280x720
+11:56:05.806     apply rc=0
+11:56:05.815     now [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1280x720 at (1920,0) signal 1920x1080 148.50MHz]
+11:56:13.864     stable for 8 s
+11:56:13.872  STEP A2 panel + hub 1280x720 + native
+11:56:14.105     apply rc=0
+11:56:14.105     now [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1280x720 at (1920,0) signal 1920x1080 148.50MHz | native desktop 1920x1080 at (-1920,0) signal 1920x1080 148.50MHz]
+11:57:14.146     stable for 60 s
+11:57:14.152  RESULT A SUCCESS: three displays stable for 60 s
+11:57:14.181  RESTORE
+11:57:14.359     apply #1 (was hub+native+panel) rc=0
+11:57:20.368     undisturbed for 6 s: [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:57:20.369  RESTORE ok [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:57:20.395  END2

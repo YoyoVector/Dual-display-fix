@@ -1,0 +1,46 @@
+﻿11:32:55.019  START [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:52:08.391     native HDMI display present
+11:52:08.404  STEP 1 panel only
+11:52:09.832     apply #1 (was panel) rc=0
+11:52:11.754     hub display LOST
+11:52:13.085     hub display present
+11:52:15.037     apply #2 (was native+panel) rc=0
+11:52:16.255     hub display LOST
+11:52:17.514     hub display present
+11:52:19.291     apply #3 (was native+panel) rc=0
+11:52:21.482     hub display LOST
+11:52:22.804     hub display present
+11:52:24.660     apply #4 (was native+panel) rc=0
+11:52:26.408     hub display LOST
+11:52:27.667     hub display present
+11:52:29.365     apply #5 (was native+panel) rc=0
+11:52:31.467     hub display LOST
+11:52:32.749     hub display present
+11:52:34.601     apply #6 (was native+panel) rc=0
+11:52:35.873     hub display LOST
+11:52:37.201     hub display present
+11:52:38.978     apply #7 (was native+panel) rc=0
+11:52:40.819     hub display LOST
+11:52:42.137     hub display present
+11:52:43.625     hub display LOST
+11:52:43.919     apply #8 (was native+panel) rc=0
+11:52:45.225     hub display present
+11:52:46.984     apply #9 (was native+panel) rc=0
+11:52:50.414     hub display LOST
+11:52:51.793     hub display present
+11:52:53.576     apply #10 (was native+panel) rc=0
+11:52:54.851     hub display LOST
+11:52:56.245     hub display present
+11:52:58.094     apply #11 (was native+panel) rc=0
+11:52:58.434  RESULT step 1: the loop did not stop with the panel only
+11:52:58.459  RESTORE
+11:53:00.061     apply #1 (was panel) rc=0
+11:53:00.258     hub display LOST
+11:53:00.298     hub display present
+11:53:03.818     apply #2 (was panel) rc=0
+11:53:03.982     hub display LOST
+11:53:04.028     hub display present
+11:53:05.170     apply #3 (was panel) rc=0
+11:53:11.204     undisturbed for 6 s: [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:53:11.322  RESTORE ok [panel desktop 1920x1080 at (0,0) signal 1920x1080 138.50MHz | hub desktop 1920x1080 at (9,-1080) signal 1920x1080 148.50MHz]
+11:53:11.797  END

@@ -1,0 +1,12 @@
+# build output
+/*.exe
+/*.exe.config
+/src/app.ico
+
+# written by the tool while running
+/dual-display-fix.log
+/layout.txt
+/settings.txt
+
+# earlier console version, kept locally
+/dual-display-fix.ps1
